@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="logokx.png" type="image/png" sizes="32x32" />
+  <title>Laporan Kartu Pelayanan Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Sidebar -->
+  <div class="flex">
+    <!-- Tombol Sidebar di pojok kiri atas header -->
+<button 
+  id="sidebarToggle"
+  class="absolute top-4 left-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-lg hover:bg-white/30 z-30">
+  ☰
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-40">
+  <div class="p-4 border-b">
+    <h2 class="text-xl font-bold text-blue-600">Layanan</h2>
+  </div>
+  <nav class="p-4">
+    <ul>
+      <li class="mb-3"><a href="dashboard.html" class="block py-2 px-3 rounded hover:bg-blue-50">Beranda</a></li>
+      <li class="mb-3"><a href="index.html" class="block py-2 px-3 rounded hover:bg-blue-50">Pelayanan</a></li>
+      <li class="mb-3"><a href="laporan.html" class="block py-2 px-3 rounded hover:bg-blue-50">Laporan</a></li>
+      <li class="mb-3"><a href="rekap.html" class="block py-2 px-3 rounded hover:bg-blue-50">Rekapan</a></li>
+    </ul>
+  </nav>
+</aside>
+
+  <!-- Main Content -->
+  <div class="flex-grow">
+    <header class="bg-blue-700 text-white p-6 text-center shadow-lg relative flex flex-col items-center">
+      <button 
+        onclick="keluarAplikasi()" 
+        class="absolute top-4 right-4 bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white shadow-md">
+        Keluar
+      </button>
+      <div class="absolute inset-0">
+        <img src="bg.jpg" alt="Background" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+      </div>
+      <div class="relative z-20 text-white text-center">
+        <img src="logokx.png" alt="Logo" class="h-20 w-auto mx-auto mb-8">
+        <h1 class="text-2xl font-bold">LAPORAN PELAYANAN DIGITAL</h1>
+        <p class="text-sm uppercase font-semibold">Bidang Linjamsos Dinas Sosial Kab. Blitar</p>
+        <p class="text-sm font-light tracking-wide text-gray-200">
+          📍 Jl. Ahmad Yani No.28, Sananwetan, Kota Blitar
+        </p>
+        <p class="text-sm font-light tracking-wide">
+          ✉️ <a href="mailto:dinsos@blitar.go.id" class="text-blue-300 underline hover:text-blue-200 transition">
+            dinsos@blitar.go.id
+          </a>
+        </p>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+      <div class="flex justify-end mb-4">
+        <button id="exportBtn" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded">Export ke Excel</button>
+      </div>
+
+      <!-- Filter dan Search -->
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold border-b border-blue-300 pb-2">Daftar Kartu Pelayanan</h2>
+        <div class="flex items-center gap-2">
+          <input type="text" id="searchInput" placeholder="Cari data..." class="p-2 border rounded w-64">
+          <div class="relative">
+            <button id="filterBtn" class="px-3 py-2 bg-blue-600 text-white rounded">⋮</button>
+            <div id="filterMenu" class="hidden absolute right-0 mt-2 w-56 bg-white border rounded shadow-md z-10 p-4">
+              <h3 class="font-semibold text-gray-700 mb-2">Filter Data</h3>
+              <div class="mb-3">
+                <label class="block text-sm font-medium mb-1">Status</label>
+                <select id="filterStatus" class="w-full p-2 border rounded">
+                  <option value="">Semua</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Tidak Selesai">Tidak Selesai</option>
+                  <option value="Dalam Proses">Dalam Proses</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1">Jenis Layanan</label>
+                <select id="filterJenis" class="w-full p-2 border rounded">
+                  <option value="">Semua</option>
+                  <option value="Konsultasi PKH/Sembako">Konsultasi PKH/Sembako</option>
+                  <option value="Konsultasi KIP/DTKS">Konsultasi KIP/DTKS</option>
+                  <option value="Konsultasi PBI/Kesehatan">Konsultasi PBI/Kesehatan</option>
+                  <option value="KKS Hilang/Terblokir">KKS Hilang/Terblokir</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel -->
+      <div class="overflow-x-auto bg-white rounded shadow-md">
+    <table class="w-full text-sm text-left">
+          <thead class="bg-blue-100 text-blue-700 uppercase text-xs sticky top-0">
+            <tr>
+              <th class="px-4 py-2">Tanggal</th>
+              <th class="px-4 py-2">Nama</th>
+              <th class="px-4 py-2">Alamat</th>
+              <th class="px-4 py-2">No. HP</th>
+              <th class="px-4 py-2">Jenis Layanan</th>
+              <th class="px-4 py-2">Permasalahan</th>
+              <th class="px-4 py-2">Waktu</th>
+              <th class="px-4 py-2">Status</th>
+              <th class="px-4 py-2">Dialihkan Ke</th>
+              <th class="px-4 py-2">Foto</th>
+              <th class="px-4 py-2 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const dataList = JSON.parse(localStorage.getItem('kartuPelayananData')) || [];
+    const dataTableBody = document.getElementById('dataTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtn = document.getElementById('filterBtn');
+    const filterMenu = document.getElementById('filterMenu');
+    const filterStatus = document.getElementById('filterStatus');
+    const filterJenis = document.getElementById('filterJenis');
+
+    filterBtn.addEventListener('click', () => filterMenu.classList.toggle('hidden'));
+    searchInput.addEventListener('input', renderTable);
+    filterStatus.addEventListener('change', renderTable);
+    filterJenis.addEventListener('change', renderTable);
+
+    function renderTable() {
+      dataTableBody.innerHTML = '';
+      const keyword = searchInput.value.toLowerCase();
+      const filtered = dataList.filter(item => {
+        let cocok = (!keyword || item.nama.toLowerCase().includes(keyword) || item.alamat.toLowerCase().includes(keyword));
+        if (filterStatus.value && item.status !== filterStatus.value) cocok = false;
+        if (filterJenis.value && item.jenis_layanan !== filterJenis.value) cocok = false;
+        return cocok;
+      });
+
+      if (filtered.length === 0) {
+        dataTableBody.innerHTML = '<tr><td colspan="11" class="text-center py-4">Data tidak ditemukan</td></tr>';
+        return;
+      }
+
+      filtered.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.classList.add(index % 2 === 0 ? 'bg-blue-50' : 'bg-white');
+        tr.innerHTML = `
+          <td class="px-4 py-2">${item.tanggal}</td>
+          <td class="px-4 py-2">${item.nama}</td>
+          <td class="px-4 py-2">${item.alamat}</td>
+          <td class="px-4 py-2">${item.nohp}</td>
+          <td class="px-4 py-2">${item.jenis_layanan}</td>
+          <td class="px-4 py-2">${item.permasalahan || '-'}</td>
+          <td class="px-4 py-2">${item.waktu_mulai || ''} s/d ${item.waktu_selesai || ''}</td>
+          <td class="px-4 py-2">${item.status || '-'}</td>
+          <td class="px-4 py-2">${item.dialihkan_ke || '-'}</td>
+          <td class="px-4 py-2">${item.foto ? '<img src="' + item.foto + '" class="h-12 w-12 object-cover rounded">' : '-'}</td>
+          <td class="px-4 py-2 text-center">
+              <button onclick="goEdit(${index})" class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded mr-1">Edit</button>
+  <button onclick="deleteData(${index})" class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded">Hapus</button>
+          </td>`;
+        dataTableBody.appendChild(tr);
+      });
+    }
+
+    function deleteData(index) {
+      if (confirm("Yakin ingin menghapus data ini?")) {
+        dataList.splice(index, 1);
+        localStorage.setItem('kartuPelayananData', JSON.stringify(dataList));
+        renderTable();
+      }
+    }
+      function goEdit(index) {
+      window.location.href = `dinsos.html?edit=${index}`;
+      }
+
+
+    document.getElementById('exportBtn').addEventListener('click', async () => {
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet('Data Kartu Pelayanan');
+
+      worksheet.columns = [
+        { header: 'Tanggal', key: 'tanggal', width: 15 },
+        { header: 'Nama', key: 'nama', width: 20 },
+        { header: 'Alamat', key: 'alamat', width: 25 },
+        { header: 'No. HP', key: 'nohp', width: 15 },
+        { header: 'Jenis Layanan', key: 'jenis_layanan', width: 20 },
+        { header: 'Permasalahan', key: 'permasalahan', width: 25 },
+        { header: 'Waktu', key: 'waktu', width: 20 },
+        { header: 'Status', key: 'status', width: 15 },
+        { header: 'Dialihkan Ke', key: 'dialihkan_ke', width: 20 },
+        { header: 'Foto', key: 'foto', width: 15 },
+      ];
+
+      for (let i = 0; i < dataList.length; i++) {
+        const item = dataList[i];
+        const row = worksheet.addRow({
+          tanggal: item.tanggal,
+          nama: item.nama,
+          alamat: item.alamat,
+          nohp: item.nohp,
+          jenis_layanan: item.jenis_layanan,
+          permasalahan: item.permasalahan,
+          waktu: `${item.waktu_mulai || ''} s/d ${item.waktu_selesai || ''}`,
+          status: item.status,
+          dialihkan_ke: item.dialihkan_ke,
+          foto: '' // placeholder
+        });
+
+        if (item.foto) {
+          try {
+            const base64 = item.foto.split(',')[1];
+            const imageBuffer = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+            const imageId = workbook.addImage({
+              buffer: imageBuffer,
+              extension: 'png'
+            });
+            worksheet.addImage(imageId, {
+              tl: { col: 9, row: row.number - 1 },
+              ext: { width: 80, height: 80 }
+            });
+          } catch (err) {
+            console.error("Gagal menambahkan gambar:", err);
+          }
+        }
+      }
+
+      workbook.xlsx.writeBuffer().then(buffer => {
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'laporan_kartu_pelayanan.xlsx');
+      });
+    });
+
+    function keluarAplikasi() {
+      if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
+        window.location.href = "dashboard.html";
+      }
+    }
+
+    renderTable();
+    const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+    sidebarOverlay.classList.toggle('hidden');
+  });
+
+  sidebarOverlay.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+    sidebarOverlay.classList.add('hidden');
+  });
+  </script>
+</body>
+</html>

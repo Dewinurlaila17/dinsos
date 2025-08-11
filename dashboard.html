@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <!-- LOGO (FAVICON) -->
+  <link rel="icon" href="logokx.png" type="image/png" sizes="32x32" />
+  <title>Dashboard Layanan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Sidebar -->
+  <div class="flex">
+    <!-- Tombol Sidebar di pojok kiri atas header -->
+<button 
+  id="sidebarToggle"
+  class="absolute top-4 left-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-lg hover:bg-white/30 z-30">
+  ☰
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-40">
+  <div class="p-4 border-b">
+    <h2 class="text-xl font-bold text-blue-600">Layanan</h2>
+  </div>
+  <nav class="p-4">
+    <ul>
+      <li class="mb-3"><a href="dashboard.html" class="block py-2 px-3 rounded hover:bg-blue-50">Beranda</a></li>
+      <li class="mb-3"><a href="index.html" class="block py-2 px-3 rounded hover:bg-blue-50">Pelayanan</a></li>
+      <li class="mb-3"><a href="laporan.html" class="block py-2 px-3 rounded hover:bg-blue-50">Laporan</a></li>
+      <li class="mb-3"><a href="rekap.html" class="block py-2 px-3 rounded hover:bg-blue-50">Rekapan</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- Overlay untuk klik di luar sidebar -->
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/40 hidden z-30"></div>
+
+        <!-- MAIN CONTENT -->
+  <div class="flex-grow">
+    <header class="relative h-60 flex items-center justify-center overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0">
+    <img src="bg.jpg" alt="Background" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+  </div>
+<button 
+      class="absolute top-4 right-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 z-30" 
+      onclick="keluarAplikasi()">
+      Keluar
+    </button>
+
+    
+  <!-- Konten di atas background -->
+  <div class="relative z-20 text-white text-center">
+    <img src="logokx.png" alt="Logo" class="h-20 w-auto mx-auto mb-8">
+    <h1 class="text-2xl font-bold">KARTU PELAYANAN DIGITAL</h1>
+        
+    <p class="text-sm uppercase font-semibold">Bidang Linjamsos Dinas Sosial Kab. Blitar</p>
+    <p class="text-sm font-light tracking-wide text-gray-200">
+    📍 Jl. Ahmad Yani No.28, Sananwetan, Kec. Sananwetan, Kota Blitar, Jawa Timur 66137
+  </p>
+  <p class="text-sm font-light tracking-wide">
+    ✉️ <a href="mailto:dinsos@blitar.go.id" class="text-blue-300 underline hover:text-blue-200 transition">
+      dinsos@blitar.go.id
+    </a>
+  </p>
+  </div>
+      </header>
+
+      <!-- Analytics Overview -->
+      <section class="flex flex-wrap gap-6 mb-8">
+        <div class="bg-white shadow rounded-lg p-5 text-center flex-1">
+          <p class="text-gray-600 text-sm">Konsultasi PKH / Sembako</p>
+          <h2 id="konsultasiPKH" class="text-2xl font-bold text-blue-600">0</h2>
+        </div>
+        <div class="bg-white shadow rounded-lg p-5 text-center flex-1">
+          <p class="text-gray-600 text-sm">Konsultasi KIP / DTKS</p>
+          <h2 id="konsultasiKIP" class="text-2xl font-bold text-green-600">0</h2>
+        </div>
+        <div class="bg-white shadow rounded-lg p-5 text-center flex-1">
+          <p class="text-gray-600 text-sm">Konsultasi PBI/Kesehatan</p>
+          <h2 id="konsultasiPBI" class="text-2xl font-bold text-purple-600">0</h2>
+        </div>
+        <div class="bg-white shadow rounded-lg p-5 text-center flex-1">
+          <p class="text-gray-600 text-sm">KKS Hilang/Terblokir</p>
+          <h2 id="kksHilang" class="text-2xl font-bold text-yellow-600">0</h2>
+        </div>
+        <div class="bg-white shadow rounded-lg p-5 text-center flex-1">
+          <p class="text-gray-600 text-sm">Lainnya</p>
+          <h2 id="lainnya" class="text-2xl font-bold text-red-600">0</h2>
+        </div>
+      </section>
+
+      <!-- Chart Section -->
+      <section class="bg-white shadow rounded-lg p-6">
+        <h2 class="text-lg font-semibold text-gray-700 mb-4">Diagram Analisis Layanan</h2>
+        <canvas id="serviceChart" class="w-full h-64"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const ctx = document.getElementById('serviceChart').getContext('2d');
+    let serviceChart;
+
+    function updateAnalytics() {
+      const dataList = JSON.parse(localStorage.getItem('kartuPelayananData')) || [];
+
+      // Hitung jumlah setiap jenis layanan
+      const konsultasiPKH = dataList.filter(item => item.jenis_layanan === 'Konsultasi PKH/Sembako').length;
+      const konsultasiKIP = dataList.filter(item => item.jenis_layanan === 'Konsultasi KIP/DTKS').length;
+      const konsultasiPBI = dataList.filter(item => item.jenis_layanan === 'Konsultasi PBI/Kesehatan').length;
+      const kksHilang = dataList.filter(item => item.jenis_layanan === 'KKS Hilang/Terblokir').length;
+      const lainnya = dataList.filter(item => item.jenis_layanan === 'Lainnya' || (item.jenis_layanan && !['Konsultasi PKH/Sembako','Konsultasi KIP/DTKS','Konsultasi PBI/Kesehatan','KKS Hilang/Terblokir'].includes(item.jenis_layanan))).length;
+
+      // Update angka di kotak statistik
+      document.getElementById('konsultasiPKH').innerText = konsultasiPKH;
+      document.getElementById('konsultasiKIP').innerText = konsultasiKIP;
+      document.getElementById('konsultasiPBI').innerText = konsultasiPBI;
+      document.getElementById('kksHilang').innerText = kksHilang;
+      document.getElementById('lainnya').innerText = lainnya;
+
+      // Update grafik
+      const chartData = [konsultasiPKH, konsultasiKIP, konsultasiPBI, kksHilang, lainnya];
+      
+      if (serviceChart) {
+        serviceChart.data.datasets[0].data = chartData;
+        serviceChart.update();
+      } else {
+        serviceChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Konsultasi PKH/Sembako', 'Konsultasi KIP/DTKS', 'Konsultasi PBI/Kesehatan', 'KKS Hilang/Terblokir', 'Lainnya'],
+            datasets: [{
+              label: 'Jumlah Layanan',
+              data: chartData,
+              backgroundColor: [
+                'rgba(75, 192, 192, 0.5)',
+                'rgba(255, 99, 132, 0.5)',
+                'rgba(255, 206, 86, 0.5)',
+                'rgba(54, 162, 235, 0.5)',
+                'rgba(153, 102, 255, 0.5)'
+              ],
+              borderColor: [
+                'rgba(75, 192, 192, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(153, 102, 255, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      }
+    }
+
+    // Jalankan saat halaman dimuat
+    updateAnalytics();
+
+    function keluarAplikasi() {
+      if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
+        window.location.href = "login.html";
+      }
+    }
+    
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+    sidebarOverlay.classList.toggle('hidden');
+  });
+
+  sidebarOverlay.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+    sidebarOverlay.classList.add('hidden');
+  });
+
+  </script>
+</body>
+</html>

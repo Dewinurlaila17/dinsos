@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <!-- LOGO (FAVICON) -->
+  <link rel="icon" href="logokx.png" type="image/png" sizes="32x32" />
+  <title>Kartu Pelayanan Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Sidebar -->
+  <div class="flex">
+    <!-- Tombol Sidebar di pojok kiri atas header -->
+<button 
+  id="sidebarToggle"
+  class="absolute top-4 left-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-lg hover:bg-white/30 z-30">
+  ☰
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-40">
+  <div class="p-4 border-b">
+    <h2 class="text-xl font-bold text-blue-600">Layanan</h2>
+  </div>
+  <nav class="p-4">
+    <ul>
+      <li class="mb-3"><a href="dashboard.html" class="block py-2 px-3 rounded hover:bg-blue-50">Beranda</a></li>
+      <li class="mb-3"><a href="index.html" class="block py-2 px-3 rounded hover:bg-blue-50">Pelayanan</a></li>
+      <li class="mb-3"><a href="laporan.html" class="block py-2 px-3 rounded hover:bg-blue-50">Laporan</a></li>
+      <li class="mb-3"><a href="rekap.html" class="block py-2 px-3 rounded hover:bg-blue-50">Rekapan</a></li>
+    </ul>
+  </nav>
+</aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-grow">
+    <header class="relative h-60 flex items-center justify-center overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0">
+    <img src="bg.jpg" alt="Background" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+  </div>
+
+  <!-- Konten di atas background -->
+  <div class="relative z-20 text-white text-center">
+    <img src="logokx.png" alt="Logo" class="h-20 w-auto mx-auto mb-8">
+    <h1 class="text-2xl font-bold">KARTU PELAYANAN DIGITAL</h1>
+    <p class="text-sm uppercase font-semibold">Bidang Linjamsos Dinas Sosial Kab. Blitar</p>
+    <p class="text-sm font-light tracking-wide text-gray-200">
+    📍 Jl. Ahmad Yani No.28, Sananwetan, Kec. Sananwetan, Kota Blitar, Jawa Timur 66137
+  </p>
+  <p class="text-sm font-light tracking-wide">
+    ✉️ <a href="mailto:dinsos@blitar.go.id" class="text-blue-300 underline hover:text-blue-200 transition">
+      dinsos@blitar.go.id
+    </a>
+  </p>
+  </div>
+</header>
+
+
+    <!-- FORM -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+      <form id="serviceForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
+        <h2 class="text-xl font-semibold border-b border-blue-300 pb-2">Formulir Pelayanan</h2>
+        
+        <div>
+          <label class="block mb-1">Tanggal :</label>
+          <input type="date" name="tanggal" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block mb-1">Nama :</label>
+          <input type="text" name="nama" placeholder="Masukkan nama lengkap" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block mb-1">Alamat :</label>
+          <textarea name="alamat" rows="2" class="w-full p-2 border rounded resize-none" required></textarea>
+        </div>
+        <div>
+          <label class="block mb-1">No. HP :</label>
+          <input type="tel" name="nohp" placeholder="081234567890" pattern="^[0-9+]{6,15}$" class="w-full p-2 border rounded" required />
+        </div>
+        <div>
+          <label class="block mb-1">Upload Foto (opsional):</label>
+          <input type="file" id="foto" name="foto" accept="image/*" class="w-full border rounded-md p-2 bg-gray-50">
+        </div>
+
+        <fieldset>
+          <legend class="font-semibold mb-2">Jenis Layanan:</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label><input type="radio" name="jenis_layanan" value="Konsultasi PKH/Sembako" required> Konsultasi PKH / Sembako</label>
+            <label><input type="radio" name="jenis_layanan" value="Konsultasi KIP/DTKS"> Konsultasi KIP / DTKS</label>
+            <label><input type="radio" name="jenis_layanan" value="Konsultasi PBI/Kesehatan"> Konsultasi PBI / Kesehatan</label>
+            <label><input type="radio" name="jenis_layanan" value="KKS Hilang/Terblokir"> KKS Hilang / Terblokir</label>
+            <label class="flex items-center gap-2 col-span-2">
+              <input type="radio" name="jenis_layanan" value="Lainnya"> Lainnya:
+              <input type="text" name="lainnya_text" class="ml-2 p-1 border rounded flex-grow">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold mb-2">Uraian Permasalahan:</legend>
+          <textarea name="permasalahan" rows="4" class="w-full border rounded-md p-2"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold mb-2">Waktu Pelayanan:</legend>
+          <div class="flex items-center gap-2">
+            <input type="time" name="waktu_mulai" class="border rounded-md p-2">
+            <span>s/d</span>
+            <input type="time" name="waktu_selesai" class="border rounded-md p-2">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold mb-2">Status:</legend>
+          <div class="flex gap-4">
+            <label><input type="radio" name="status" value="Selesai"> Selesai</label>
+            <label><input type="radio" name="status" value="Tidak Selesai"> Tidak Selesai</label>
+            <label><input type="radio" name="status" value="Dalam Proses"> Dalam Proses</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="block mb-1">Dialihkan Ke:</label>
+          <input type="text" name="dialihkan_ke" class="w-full border rounded-md p-2">
+        </div>
+
+        <div class="flex gap-4 justify-end">
+          <button type="reset" class="px-4 py-2 border text-blue-600 rounded">Reset</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Submit</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const form = document.getElementById('serviceForm');
+    const fotoInput = document.getElementById('foto');
+    const dataList = JSON.parse(localStorage.getItem('kartuPelayananData')) || [];
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      let jenisLayanan = formData.get('jenis_layanan');
+      if (jenisLayanan === 'Lainnya') jenisLayanan = formData.get('lainnya_text') || 'Lainnya';
+
+      let fotoBase64 = '';
+      if (fotoInput.files[0]) fotoBase64 = await fileToBase64(fotoInput.files[0]);
+
+      const newItem = {
+        tanggal: formData.get('tanggal'),
+        nama: formData.get('nama'),
+        alamat: formData.get('alamat'),
+        nohp: formData.get('nohp'),
+        jenis_layanan: jenisLayanan,
+        permasalahan: formData.get('permasalahan'),
+        waktu_mulai: formData.get('waktu_mulai'),
+        waktu_selesai: formData.get('waktu_selesai'),
+        status: formData.get('status'),
+        dialihkan_ke: formData.get('dialihkan_ke'),
+        foto: fotoBase64
+      };
+
+      dataList.push(newItem);
+      localStorage.setItem('kartuPelayananData', JSON.stringify(dataList));
+
+      alert("✅ Data berhasil disimpan!");
+      window.location.href = "laporan.html";
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Ambil parameter "edit" dari URL
+const urlParams = new URLSearchParams(window.location.search);
+const editIndex = urlParams.get('edit');
+
+if (editIndex !== null) {
+  // Mode edit: ambil data lama
+  const editData = dataList[editIndex];
+
+  if (editData) {
+    // Isi semua field form
+    form.tanggal.value = editData.tanggal;
+    form.nama.value = editData.nama;
+    form.alamat.value = editData.alamat;
+    form.nohp.value = editData.nohp;
+    form.permasalahan.value = editData.permasalahan;
+    form.waktu_mulai.value = editData.waktu_mulai;
+    form.waktu_selesai.value = editData.waktu_selesai;
+    form.dialihkan_ke.value = editData.dialihkan_ke;
+
+    // Radio button jenis layanan
+    const jenisRadios = form.querySelectorAll('input[name="jenis_layanan"]');
+    let matched = false;
+    jenisRadios.forEach(radio => {
+      if (radio.value === editData.jenis_layanan) {
+        radio.checked = true;
+        matched = true;
+      }
+    });
+    if (!matched) {
+      // Kalau jenis layanan "Lainnya"
+      form.querySelector('input[value="Lainnya"]').checked = true;
+      form.lainnya_text.value = editData.jenis_layanan;
+    }
+
+    // Radio button status
+    const statusRadios = form.querySelectorAll('input[name="status"]');
+    statusRadios.forEach(radio => {
+      if (radio.value === editData.status) {
+        radio.checked = true;
+      }
+    });
+
+    // Ubah tombol submit jadi "Update"
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.textContent = "Update";
+
+    // Ubah event submit untuk update data
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      let jenisLayanan = formData.get('jenis_layanan');
+      if (jenisLayanan === 'Lainnya') jenisLayanan = formData.get('lainnya_text') || 'Lainnya';
+
+      let fotoBase64 = editData.foto; // default foto lama
+      if (fotoInput.files[0]) fotoBase64 = await fileToBase64(fotoInput.files[0]);
+
+      const updatedItem = {
+        tanggal: formData.get('tanggal'),
+        nama: formData.get('nama'),
+        alamat: formData.get('alamat'),
+        nohp: formData.get('nohp'),
+        jenis_layanan: jenisLayanan,
+        permasalahan: formData.get('permasalahan'),
+        waktu_mulai: formData.get('waktu_mulai'),
+        waktu_selesai: formData.get('waktu_selesai'),
+        status: formData.get('status'),
+        dialihkan_ke: formData.get('dialihkan_ke'),
+        foto: fotoBase64
+      };
+
+      dataList[editIndex] = updatedItem;
+      localStorage.setItem('kartuPelayananData', JSON.stringify(dataList));
+      window.location.href = "laporan.html";
+    };
+  }
+}
+
+    function keluarAplikasi() {
+      if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
+        window.location.href = "dashboard.html";
+      }
+    }
+    const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+    sidebarOverlay.classList.toggle('hidden');
+  });
+
+  sidebarOverlay.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+    sidebarOverlay.classList.add('hidden');
+  });
+  </script>
+</body>
+</html>
